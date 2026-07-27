@@ -36,6 +36,32 @@ pub struct State {
     pub limit: Position,
 }
 
+fn initial_snake(limit: &Position) -> Snake {
+    let start_x: i32 = limit.x / 2;
+    let start_y: i32 = limit.y / 2;
+
+    Snake {
+        body: vec![
+            Position {x: start_x, y: start_y},
+        ],
+        dir: Direction::Right,
+    }
+}
+
+pub fn initial_state(limit: Position, seed: i64) -> State {
+    let snake: Snake = initial_snake(&limit);
+
+    State {
+        seed,
+        step: 0,
+        points: 0,
+        status: GameStatus::Start,
+        fruit: get_pos_from_seed(&0, &limit, &seed),
+        snake,
+        limit,
+    }
+}
+
 fn next_pos(pos: &Position, dir: &Direction, limit: &Position) -> Position {
     match dir {
         Direction::Up => Position {
@@ -58,7 +84,9 @@ fn next_pos(pos: &Position, dir: &Direction, limit: &Position) -> Position {
 }
 
 fn will_collide(snake: &Snake, pos: &Position) -> bool {
-    snake.body.contains(pos)
+    let mut temp_snake: Snake = snake.clone();
+    temp_snake.body.remove(0);
+    temp_snake.body.contains(pos)
 }
 
 fn overlap(a: &Position, b: &Position) -> bool {

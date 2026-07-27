@@ -32,3 +32,7 @@ composto por:
   programação funcional optei por adicionar uma _seed_. Ela é
   usada em adição os step para gerar números que parecem ser
   aleatórios.
+
+### Crossterm
+A "Renderização" do jogo foi implementada com a biblioteca
+crossterm. Mas tive problemas para usar ela na VM.
