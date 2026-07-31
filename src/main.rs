@@ -61,10 +61,10 @@ fn main() -> std::io::Result<()> {
         if event::poll(timeout)? {
             if let Event::Key(key) = event::read()? {
                 input_dir = match key.code {
-                    KeyCode::Up => Some(Direction::Up), 
-                    KeyCode::Down => Some(Direction::Down), 
-                    KeyCode::Left => Some(Direction::Left), 
-                    KeyCode::Right => Some(Direction::Right),
+                    KeyCode::Char('w') => Some(Direction::Up), 
+                    KeyCode::Char('s') => Some(Direction::Down), 
+                    KeyCode::Char('a') => Some(Direction::Left), 
+                    KeyCode::Char('d') => Some(Direction::Right),
                     KeyCode::Char('q') => break,
                     _ => None
                 };
